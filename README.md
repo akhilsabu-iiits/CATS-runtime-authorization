@@ -51,7 +51,7 @@ principal may do *in general*, not whether **this specific action** fits what th
 
 | Phase | Scope | Status |
 |---|---|---|
-| Literature review and design | 17 core studies, research gaps, method, evaluation plan | Done ([report](docs/CATS_Literature_Review_Report.pdf)) |
+| Literature review and design | 17 core studies, research gaps, method, evaluation plan | Done (submitted as the minor project report) |
 | 1. Specification | Formal factor definitions, scoring, thresholds, threat model | Planned |
 | 2. Implementation | Scope lattice, scoring, MCP enforcement point, baselines | Started: lattice, decisions, composer, shrinkage (13 tests) |
 | 3. Evaluation | Benchmarks, experiments E1-E10, adaptive attacker | Planned |
@@ -105,7 +105,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 ├── configs/               Risk tiers and example role templates
 ├── tests/                 Unit, property and integration tests
 ├── results/               JSON outputs written by scripts, never by hand
-└── docs/                  Threat model, factors, evaluation plan, architecture, roadmap, report
+└── docs/                  Threat model, factors, evaluation plan, architecture, roadmap
 ```
 
 ## Evaluation plan
@@ -136,7 +136,6 @@ Requires Python 3.11 or newer. Available `make` targets: `install`, `test`, `lin
 
 | Document | Content |
 |---|---|
-| [Literature review report](docs/CATS_Literature_Review_Report.pdf) | Full report (43 pages) |
 | [Architecture](docs/architecture.md) | Components and decision sequence |
 | [Threat model](docs/threat-model.md) | Adversaries, assets, assumptions |
 | [Factor definitions](docs/factor-definitions.md) | The five factors |
