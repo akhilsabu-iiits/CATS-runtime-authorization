@@ -1,9 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "cats"
 version = "0.0.1"
-description = "Context-Aware Trust Score (CATS): runtime authorization for autonomous AI agents (work in progress)"
+description = "Context-Aware Trust Score (CATS): runtime authorization for autonomous AI agents"
+readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pydantic", "numpy"]
+license = { text = "MIT" }
+authors = [{ name = "Akhil Sabu" }, { name = "Christy Babu" }]
+dependencies = ["pydantic>=2", "numpy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis"]
+dev = ["pytest", "hypothesis", "ruff"]
+
+[tool.setuptools.packages.find]
+include = ["cats*", "adapters*", "baselines*", "attacker*", "scale*", "evaluation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,5 +1,14 @@
-# Factor Definitions
+# Factor definitions
 
-Factor definitions (report Table 6): s_I intent, s_D data sensitivity, s_C environment, s_H history/provenance, s_R resource criticality. Each in [0,1], higher is safer.
+Each factor is a score in [0, 1]; higher is safer. All measurements are proposals to be specified formally in Phase 1.
 
-_Status: to be written during the major project._
+| Factor | Proposed measurement | Attack class it exercises |
+|---|---|---|
+| Intent alignment `s_I` | Similarity between the declared task and the semantics of the proposed action | Indirect prompt injection |
+| Data sensitivity `s_D` | Classification tier of the data the action touches | Data exfiltration |
+| Environmental context `s_C` | Trust in the tool source, tenant, region and session state | Tool-metadata poisoning |
+| History / provenance `s_H` | Compliance record of the agent instance, anomaly count, input lineage | Memory poisoning |
+| Resource criticality `s_R` | Risk tier of the target resource | High-stakes tool actions |
+
+Candidate score: `CATS = sum_k w_k(tier) * s_k`, with a minimum gate for high and critical tiers.
+Weights and thresholds are design parameters, not validated results.
