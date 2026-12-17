@@ -8,4 +8,5 @@
 | 3. Evaluation | Benchmark adapters; experiments E1-E10; two-round adaptive-attacker protocol | Planned |
 | 4. Reporting | Analysis against baselines; threats to validity; final report | Planned |
 
-First code milestones: `cats/scope/lattice.py` with property tests, `cats/decisions.py`, `cats/scoring/composer.py`.
+Done so far: `cats/decisions.py`, `cats/scope/lattice.py` (with property tests), `cats/scoring/composer.py`, `cats/scoring/shrinkage.py`.
+Next: factor evaluators, scope resolver and bindings, delegation chain, history ledger, MCP enforcement point.

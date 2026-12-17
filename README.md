@@ -44,15 +44,16 @@ principal may do *in general*, not whether **this specific action** fits what th
 
 ## Project status
 
-> **Design phase.** This repository is the planned layout. Modules are documented stubs; there is no working
+> **Design phase, early scaffolding.** The core interfaces are drafted and tested (decision outcomes, capability
+> lattice, score composer, shrinkage); all other modules are documented stubs. There is no end-to-end
 > implementation and there are **no experimental results yet**. Weights and thresholds are unvalidated
-> design parameters.
+> design parameters, and the tests use illustrative values only.
 
 | Phase | Scope | Status |
 |---|---|---|
 | Literature review and design | 17 core studies, research gaps, method, evaluation plan | Done ([report](docs/CATS_Literature_Review_Report.pdf)) |
 | 1. Specification | Formal factor definitions, scoring, thresholds, threat model | Planned |
-| 2. Implementation | Scope lattice, scoring, MCP enforcement point, baselines | Planned |
+| 2. Implementation | Scope lattice, scoring, MCP enforcement point, baselines | Started: lattice, decisions, composer, shrinkage (13 tests) |
 | 3. Evaluation | Benchmarks, experiments E1-E10, adaptive attacker | Planned |
 | 4. Reporting | Results, threats to validity, final report | Planned |
 
