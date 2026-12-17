@@ -96,7 +96,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 │   ├── ledger.py          Append-only, hash-chained history ledger
 │   ├── audit.py           Explanation emission (JSON)
 │   └── server.py          MCP middleware enforcement point
-├── baselines/             RBAC, ABAC, task-scoped, capability, rule-based, score-based, no defence
+├── baselines/             The nine baselines: RBAC, ABAC, task-scoped, capability, rule-based, score-based, CaMeL-style, no defence, agent refusal
 ├── adapters/              AgentDojo, InjecAgent, ASB, MCPTox, ToolEmu
 ├── attacker/              Adaptive white-box attacker (two rounds)
 ├── scale/                 Scale harness and benchmarks
