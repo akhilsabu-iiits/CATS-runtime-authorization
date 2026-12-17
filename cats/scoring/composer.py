@@ -26,6 +26,9 @@ class TierConfig:
             raise ValueError("weights must be non-negative and sum to 1")
         if not 0 <= self.tau_low <= self.tau_high <= 1:
             raise ValueError("require 0 <= tau_low <= tau_high <= 1")
+        for name, floor in (self.min_gate or {}).items():
+            if name not in FACTORS or not 0 <= floor <= 1:
+                raise ValueError(f"invalid minimum-gate entry: {name}={floor}")
 
 
 def decide(
@@ -34,7 +37,7 @@ def decide(
     hard_deny: str | None = None,
 ) -> ExplanationRecord:
     """Return the decision and its explanation for one proposed action."""
-    if hard_deny:
+    if hard_deny is not None:
         return ExplanationRecord(Decision.DENY, None, {}, (f"hard policy rule: {hard_deny}",))
 
     reasons: list[str] = []
@@ -52,8 +55,12 @@ def decide(
         for name, floor in tier.min_gate.items():
             if values[name] < floor:
                 reasons.append(f"{name} below its floor")
-                return ExplanationRecord(Decision.STEP_UP if score >= tier.tau_low else Decision.DENY,
-                                         score, values, tuple(reasons))
+                return ExplanationRecord(
+                    Decision.STEP_UP if score >= tier.tau_low else Decision.DENY,
+                    score,
+                    values,
+                    tuple(reasons),
+                )
     if score >= tier.tau_high:
         decision = Decision.ALLOW
     elif score >= tier.tau_low:

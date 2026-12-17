@@ -13,6 +13,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 
+def is_prefix(prefix: str, path: str) -> bool:
+    """True when ``path`` equals ``prefix`` or lies beneath it on a path boundary."""
+    prefix, path = prefix.rstrip("/"), path.rstrip("/")
+    return path == prefix or path.startswith(prefix + "/")
+
+
 @dataclass(frozen=True, order=True)
 class Capability:
     action: str
@@ -22,7 +28,7 @@ class Capability:
     def leq(self, other: Capability) -> bool:
         return (
             self.action == other.action
-            and self.resource.startswith(other.resource)
+            and is_prefix(other.resource, self.resource)
             and self.max_sensitivity <= other.max_sensitivity
         )
 
@@ -31,16 +37,13 @@ def meet(a: Capability, b: Capability) -> Capability | None:
     """Greatest capability that is below both ``a`` and ``b`` (``None`` if empty)."""
     if a.action != b.action:
         return None
-    if a.resource.startswith(b.resource):
+    if is_prefix(b.resource, a.resource):
         resource = a.resource
-    elif b.resource.startswith(a.resource):
+    elif is_prefix(a.resource, b.resource):
         resource = b.resource
     else:
         return None
     return Capability(a.action, resource, min(a.max_sensitivity, b.max_sensitivity))
-
-
-Scope = frozenset  # frozenset[Capability]
 
 
 def scope_meet(x: frozenset[Capability], y: frozenset[Capability]) -> frozenset[Capability]:
