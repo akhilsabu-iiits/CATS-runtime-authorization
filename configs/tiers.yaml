@@ -1,0 +1,8 @@
+# Risk tiers, per-tier weights, minimum-gate flags and thresholds.
+# All values are unvalidated design parameters; they are calibrated on a
+# development set during the major project. No numbers are asserted here.
+tiers:
+  low: {}
+  medium: {}
+  high: {min_gate: true}
+  critical: {min_gate: true}

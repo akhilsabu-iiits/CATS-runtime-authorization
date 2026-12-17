@@ -1,0 +1,9 @@
+[project]
+name = "cats"
+version = "0.0.1"
+description = "Context-Aware Trust Score (CATS): runtime authorization for autonomous AI agents (work in progress)"
+requires-python = ">=3.11"
+dependencies = ["pydantic", "numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
